@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#14161c; font-family:Inter; color:#f3f1ea; overflow:hidden; }
+    #ttl { position:absolute; left:0; right:0; top:40px; text-align:center; font-size:52px; font-weight:900; color:#ffcc0a; }
+    #pic { position:absolute; left:50%; top:120px; width:1160px; margin-left:-580px; border-radius:16px; }
+    #txt { position:absolute; left:160px; right:160px; bottom:50px; text-align:center; font-size:34px; line-height:1.3; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="ttl">Where to put what</div>
+    <img id="pic" src="assets/s12.png" alt="">
+    <div id="txt">Finally, place the parts like this map. Battery low and centred, sensors at the front, E-stop where you can reach it. Test each part before driving.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ttl", {opacity:0, y:30}, {opacity:1, y:0, duration:0.7, ease:"power3.out"}, 0.1);
+    tl.fromTo("#pic", {opacity:0, scale:0.94}, {opacity:1, scale:1, duration:0.8, ease:"power2.out"}, 0.3);
+    tl.fromTo("#txt", {opacity:0}, {opacity:1, duration:0.4}, 0.4);
+    tl.to({}, {duration:0.01}, 14.25);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

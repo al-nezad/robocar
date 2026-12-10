@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#14161c; font-family:Inter; color:#f3f1ea; overflow:hidden; }
+    #ttl { position:absolute; left:80px; top:50px; font-size:56px; font-weight:900; color:#ffcc0a; }
+    .card { position:absolute; top:230px; width:560px; height:560px; background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .card img { width:100%; height:490px; object-fit:cover; display:block; }
+    .noimg { height:490px; display:flex; align-items:center; justify-content:center; text-align:center; color:#666; font-size:34px; background:#e9e6dc; }
+    .cap { height:70px; line-height:70px; text-align:center; color:#14161c; font-size:32px; font-weight:700; }
+    .pin { position:absolute; height:48px; line-height:48px; padding:0 18px; border-radius:24px; background:#2a2e38; font-size:26px; font-weight:700; white-space:nowrap; }
+    .pin.l { right:1060px; }
+    .pin.r { left:1060px; }
+    svg { position:absolute; left:0; top:0; }
+    .sub { position:absolute; left:160px; right:160px; bottom:60px; text-align:center; font-size:34px; line-height:1.3; opacity:0; }
+    #introsub { position:absolute; left:160px; right:160px; bottom:60px; text-align:center; font-size:34px; line-height:1.3; color:#ffcc0a; }
+  </style>
+  <div id="root" data-composition-id="safety" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="ttl">Bumpers, E-stop, siren, LED</div>
+    <div id="lcard"><div class="card" style="left:60px"><div class="noimg">no photo yet</div><div class="cap">Safety parts</div></div></div>
+    <div id="rcard"><div class="card" style="left:1300px"><img src="assets/p_esp32.jpg" alt=""><div class="cap">ESP32 DevKit</div></div></div>
+    <svg width="1920" height="1080"><path id="w0" d="M880,417 C960,417 960,417 1040,417" stroke="#ffc80a" stroke-width="12" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/><circle id="d0" cx="1040" cy="417" r="13" fill="#ffc80a" opacity="0"/><path id="w1" d="M880,499 C960,499 960,499 1040,499" stroke="#ffc80a" stroke-width="12" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/><circle id="d1" cx="1040" cy="499" r="13" fill="#ffc80a" opacity="0"/><path id="w2" d="M880,581 C960,581 960,581 1040,581" stroke="#ffc80a" stroke-width="12" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/><circle id="d2" cx="1040" cy="581" r="13" fill="#ffc80a" opacity="0"/><path id="w3" d="M880,663 C960,663 960,663 1040,663" stroke="#ffc80a" stroke-width="12" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/><circle id="d3" cx="1040" cy="663" r="13" fill="#ffc80a" opacity="0"/></svg>
+    <div class="pin l" id="lp0" style="top:393px">Bumper loop</div><div class="pin l" id="lp1" style="top:475px">E-stop aux</div><div class="pin l" id="lp2" style="top:557px">Siren MOSFET</div><div class="pin l" id="lp3" style="top:639px">LED</div><div class="pin r" id="rp0" style="top:393px">D15</div><div class="pin r" id="rp1" style="top:475px">D4</div><div class="pin r" id="rp2" style="top:557px">D23 via 100R</div><div class="pin r" id="rp3" style="top:639px">D2 via 220R</div>
+    <div id="introsub">Last, the safety parts. Switches go to ground and use the internal pull-up.</div>
+    <div class="sub" id="s0">Both bumper switches in series, to pin 15. A hit or a cut wire means stop.</div><div class="sub" id="s1">The E-stop auxiliary contact goes to pin 4. Its main contact cuts motor power.</div><div class="sub" id="s2">Pin 23 drives the siren MOSFET through a hundred ohm resistor.</div><div class="sub" id="s3">Pin 2 drives the status LED through two hundred twenty ohms.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ttl", {opacity:0, x:-40}, {opacity:1, x:0, duration:0.5, ease:"power3.out"}, 0.1);
+    tl.fromTo("#lcard", {opacity:0, y:60}, {opacity:1, y:0, duration:0.6, ease:"power3.out"}, 0.2);
+    tl.fromTo("#rcard", {opacity:0, y:60}, {opacity:1, y:0, duration:0.6, ease:"power3.out"}, 0.35);
+    tl.fromTo(".pin", {opacity:0}, {opacity:1, duration:0.4, stagger:0.04}, 0.6);
+    tl.fromTo("#introsub", {opacity:0}, {opacity:1, duration:0.3}, 0.3);
+    tl.to("#introsub", {opacity:0, duration:0.2}, 7.55);
+        tl.to("#w0", {attr:{"stroke-dashoffset":0}, duration:0.8, ease:"power2.inOut"}, 7.80);
+    tl.fromTo("#d0", {opacity:0, scale:2.2, transformOrigin:"50% 50%"}, {opacity:1, scale:1, duration:0.25}, 8.60);
+    tl.fromTo("#lp0, #rp0", {backgroundColor:"#2a2e38"}, {backgroundColor:"#ffc80a", duration:0.2}, 7.80);
+    tl.to("#w1", {attr:{"stroke-dashoffset":0}, duration:0.8, ease:"power2.inOut"}, 14.90);
+    tl.fromTo("#d1", {opacity:0, scale:2.2, transformOrigin:"50% 50%"}, {opacity:1, scale:1, duration:0.25}, 15.70);
+    tl.fromTo("#lp1, #rp1", {backgroundColor:"#2a2e38"}, {backgroundColor:"#ffc80a", duration:0.2}, 14.90);
+    tl.to("#w2", {attr:{"stroke-dashoffset":0}, duration:0.8, ease:"power2.inOut"}, 21.95);
+    tl.fromTo("#d2", {opacity:0, scale:2.2, transformOrigin:"50% 50%"}, {opacity:1, scale:1, duration:0.25}, 22.75);
+    tl.fromTo("#lp2, #rp2", {backgroundColor:"#2a2e38"}, {backgroundColor:"#ffc80a", duration:0.2}, 21.95);
+    tl.to("#w3", {attr:{"stroke-dashoffset":0}, duration:0.8, ease:"power2.inOut"}, 26.96);
+    tl.fromTo("#d3", {opacity:0, scale:2.2, transformOrigin:"50% 50%"}, {opacity:1, scale:1, duration:0.25}, 27.76);
+    tl.fromTo("#lp3, #rp3", {backgroundColor:"#2a2e38"}, {backgroundColor:"#ffc80a", duration:0.2}, 26.96);
+    tl.fromTo("#s0", {opacity:0, y:20}, {opacity:1, y:0, duration:0.3}, 7.80);
+    tl.to("#s0", {opacity:0, duration:0.2}, 14.70);
+    tl.fromTo("#s1", {opacity:0, y:20}, {opacity:1, y:0, duration:0.3}, 14.90);
+    tl.to("#s1", {opacity:0, duration:0.2}, 21.75);
+    tl.fromTo("#s2", {opacity:0, y:20}, {opacity:1, y:0, duration:0.3}, 21.95);
+    tl.to("#s2", {opacity:0, duration:0.2}, 26.76);
+    tl.fromTo("#s3", {opacity:0, y:20}, {opacity:1, y:0, duration:0.3}, 26.96);
+    tl.to("#s3", {opacity:0, duration:0.2}, 32.20);
+    tl.to({}, {duration:0.01}, 32.65);
+    window.__timelines["safety"] = tl;
+  </script>
+</template>

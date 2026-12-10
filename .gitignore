@@ -1,0 +1,20 @@
+# large files are published as GitHub Release assets, not committed
+release/
+
+# Android build output and machine-specific / secret config
+app/local.properties
+app/.gradle/
+app/.kotlin/
+app/.idea/
+app/build/
+app/app/build/
+*.iml
+
+# video tool caches and raw audio
+video/.hyperframes/
+video/speech/
+video/assets/*.wav
+node_modules/
+
+__pycache__/
+*.pyc
