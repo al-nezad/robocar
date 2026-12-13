@@ -125,60 +125,117 @@ const char PAGE[] PROGMEM = R"rawliteral(
 <!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>ROBOCAR</title><style>
-body{font-family:sans-serif;background:#111;color:#eee;text-align:center;margin:0;padding:10px;
+*{box-sizing:border-box}
+body{font-family:sans-serif;background:#111;color:#eee;text-align:center;margin:0;padding:10px 10px 30px;
 touch-action:none;user-select:none;-webkit-user-select:none}
-.g{display:grid;grid-template-columns:repeat(3,92px);gap:10px;justify-content:center;margin:14px auto}
-button{height:84px;font-size:30px;border:0;border-radius:14px;background:#2b6cb0;color:#fff}
-button:active{background:#63b3ed}
-button.s{background:#c53030;font-size:20px}
-input[type=range]{width:70%}
-.t{grid-template-columns:repeat(2,140px)}.t button{height:60px;font-size:17px;background:#6b46c1}
-.st{font-size:15px;line-height:1.7;margin-top:10px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.lk{font-size:12px;padding:3px 8px;border-radius:8px;background:#333}
+.ok{background:#22543d;color:#9ae6b4}.bad{background:#742a2a;color:#feb2b2}
+.tm{font-family:monospace;font-size:54px;font-weight:bold;margin:6px 0 0;letter-spacing:2px}
+.low{color:#fc8181}
+.sub{font-size:14px;color:#aaa;display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:8px}
+.sm{height:30px;font-size:14px;padding:0 12px;border:0;border-radius:8px;background:#333;color:#eee}
+.bars{display:flex;gap:16px;justify-content:center;align-items:flex-end;margin:4px 0}
+.bw{display:flex;flex-direction:column;align-items:center;font-size:13px;gap:3px}
+.bt{height:70px;width:48px;background:#2a2a2a;border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}
+.b{width:100%;height:0;background:#38a169;transition:height .2s}
+.ir{font-size:13px;color:#aaa;margin:4px 0 8px}
+.pre{display:flex;gap:8px;justify-content:center}
+.pre button{height:38px;width:84px;font-size:15px;border:0;border-radius:10px;background:#333;color:#eee}
+.pre button.on{background:#2b6cb0;color:#fff}
+.g{display:grid;grid-template-columns:repeat(3,88px);grid-template-rows:repeat(3,80px);gap:9px;justify-content:center;margin:12px auto}
+.g button{border:0;border-radius:14px;background:#2b6cb0;color:#fff;font-size:28px}
+.g button:active{background:#63b3ed}
+.g .s{background:#c53030;font-size:19px;font-weight:bold}
+.g .d{background:#234e7d;font-size:22px}
+label{font-size:14px}
+h3{font-size:16px;margin:16px 0 6px}
+.cps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto}
+.cps button{height:50px;border:0;border-radius:10px;background:#333;color:#eee;font-size:13px;line-height:1.3}
+.cps button.hit{background:#22543d;color:#c6f6d5}
+details{margin-top:18px;font-size:14px;color:#aaa}
+.t{grid-template-columns:repeat(2,130px);grid-template-rows:repeat(2,54px)}
+.t button{font-size:16px;background:#6b46c1}
+.st{font-size:13px;line-height:1.7}
 </style></head><body>
-<h2>ROBOCAR G1</h2>
+<div class="top"><b>ROBOCAR G1</b><span id="lk" class="lk">connecting</span></div>
+<div id="tm" class="tm">05:00</div>
+<div class="sub"><span id="dist">0.0 m</span>
+<button id="ss" class="sm">start</button><button id="rs" class="sm">reset</button></div>
+<div class="bars">
+<div class="bw"><div class="bt"><div id="bl" class="b"></div></div><b id="vl">--</b>left</div>
+<div class="bw"><div class="bt"><div id="bf" class="b"></div></div><b id="vf">--</b>front</div>
+<div class="bw"><div class="bt"><div id="br" class="b"></div></div><b id="vr">--</b>right</div>
+</div>
+<div class="ir">IR left <b id="il">clear</b> &nbsp; IR right <b id="ir">clear</b> &nbsp; tilt <b id="tl">0</b>&deg;</div>
+<div class="pre"><button data-s="70">slow</button><button data-s="110" class="on">med</button><button data-s="150">fast</button></div>
 <div class="g">
-<button data-d="Q">&#8598;</button><button data-d="F">&#9650;</button><button data-d="E">&#8599;</button>
+<button class="d" data-d="Q">&#8598;</button><button data-d="F">&#9650;</button><button class="d" data-d="E">&#8599;</button>
 <button data-d="L">&#9664;</button><button class="s" id="stop">STOP</button><button data-d="R">&#9654;</button>
 <div></div><button data-d="B">&#9660;</button><div></div>
 </div>
-Speed <input type="range" id="sp" min="40" max="150" value="120"> <b id="sv">120</b><br><br>
-<label><input type="checkbox" id="gd" checked> stop before front wall</label>
-<div class="st" id="st">connecting...</div>
-<h3>Motor test (hold)</h3>
+<label><input type="checkbox" id="gd" checked> stop before front wall (15 cm)</label>
+<h3>Checkpoints</h3>
+<div class="cps" id="cps"></div>
+<details><summary>Motor test + pins</summary>
 <div class="g t">
 <button data-d="a">LEFT fwd</button><button data-d="k">RIGHT fwd</button>
 <button data-d="z">LEFT back</button><button data-d="m">RIGHT back</button>
 </div>
 <div class="st" id="mt"></div>
+</details>
 <script>
-let cur='S',timer=null;
-const sp=document.getElementById('sp'),sv=document.getElementById('sv'),gd=document.getElementById('gd');
-sp.oninput=()=>{sv.textContent=sp.value;};
-let busy=false;
+const $=id=>document.getElementById(id);
+const LIMIT=300000, SLOTS=20, WHEEL_M=0.204;   // 5 min; HC-020K disc slots; 65 mm wheel circumference
+let cur='S',timer=null,busy=false,spd=110,run=false,t0=0,acc=0,el=0,er=0,el0=0,er0=0,fails=0;
+const cps=[];
 function send(d){
  if(busy&&d!=='S')return;   // one drive request in flight at a time; STOP always goes
  busy=true;
- fetch('/cmd?d='+d+'&s='+sp.value+'&g='+(gd.checked?1:0)).catch(()=>{}).finally(()=>{busy=false;});
+ fetch('/cmd?d='+d+'&s='+spd+'&g='+($('gd').checked?1:0)).catch(()=>{}).finally(()=>{busy=false;});
 }
-function go(d){cur=d;send(d);clearInterval(timer);timer=setInterval(()=>send(cur),150);}
+function go(d){if(!run&&'FBLRQE'.includes(d))startT();cur=d;send(d);clearInterval(timer);timer=setInterval(()=>send(cur),150);}
 function stop(){cur='S';clearInterval(timer);timer=null;send('S');}
 document.querySelectorAll('button[data-d]').forEach(b=>{
  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);go(b.dataset.d);});
  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,stop));
 });
-document.getElementById('stop').addEventListener('pointerdown',stop);
+$('stop').addEventListener('pointerdown',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.pre button').forEach(x=>x.classList.remove('on'));b.classList.add('on');spd=+b.dataset.s;}));
+function elapsed(){return acc+(run?Date.now()-t0:0);}
+function fmt(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function startT(){if(!run){run=true;t0=Date.now();$('ss').textContent='pause';}}
+$('ss').onclick=()=>{if(run){acc+=Date.now()-t0;run=false;$('ss').textContent='start';}else startT();};
+$('rs').onclick=()=>{run=false;acc=0;el0=el;er0=er;$('ss').textContent='start';cps.forEach(c=>{c.t=null;});drawCps();};
+for(let i=1;i<=6;i++)cps.push({n:'CP'+i,t:null});
+function drawCps(){
+ $('cps').innerHTML='';
+ cps.forEach(c=>{const b=document.createElement('button');
+  b.className=c.t!=null?'hit':'';b.innerHTML=c.n+'<br>'+(c.t!=null?fmt(c.t):'tap');
+  b.onclick=()=>{if(c.t==null){c.t=elapsed();drawCps();}};$('cps').appendChild(b);});
+}
+drawCps();
+setInterval(()=>{
+ const left=LIMIT-elapsed();
+ $('tm').textContent=left>0?fmt(left):'TIME';
+ $('tm').className='tm'+(left<60000?' low':'');
+ $('dist').textContent=(((el-el0)+(er-er0))/2/SLOTS*WHEEL_M).toFixed(1)+' m';
+},200);
+function bar(id,v,d){
+ const e=$(id);$(v).textContent=d<0?'--':Math.round(d);
+ e.style.height=(d<0?100:Math.min(d,100))+'%';
+ e.style.background=d<0?'#4a5568':d<15?'#e53e3e':d<30?'#dd6b20':'#38a169';
+}
 setInterval(()=>{fetch('/status').then(r=>r.json()).then(j=>{
- document.getElementById('st').innerHTML=
- 'Front <b>'+j.f+'</b> cm &nbsp; Left <b>'+j.l+'</b> cm &nbsp; Right <b>'+j.r+'</b> cm<br>'+
- 'IR left '+(j.irl?'<b>BLOCK</b>':'clear')+' &nbsp; IR right '+(j.irr?'<b>BLOCK</b>':'clear')+'<br>'+
- 'Encoder L '+j.el+' &nbsp; R '+j.er+'<br>'+
- 'Tilt '+j.p+'&deg; '+(j.mpu?'':'(MPU-6050 not found)');
- document.getElementById('mt').innerHTML=
- 'Pins read back from the ESP32:<br>'+
- 'Ch A OUT1/2: IN1(D26)='+j.i1+' IN2(D25)='+j.i2+' ENA(D18) PWM='+j.ea+'<br>'+
- 'Ch B OUT3/4: IN3(TX2)='+j.i3+' IN4(D5)='+j.i4+' ENB(D19) PWM='+j.eb;
-}).catch(()=>{});},500);
+ fails=0;$('lk').textContent='connected';$('lk').className='lk ok';
+ bar('bl','vl',j.l);bar('bf','vf',j.f);bar('br','vr',j.r);
+ $('il').textContent=j.irl?'BLOCK':'clear';$('ir').textContent=j.irr?'BLOCK':'clear';
+ $('tl').textContent=j.mpu?j.p:'--';el=j.el;er=j.er;
+ $('mt').innerHTML='Pins read back from the ESP32:<br>Ch A OUT1/2: IN1(D26)='+j.i1+' IN2(D25)='+j.i2+' ENA(D18) PWM='+j.ea+
+  '<br>Ch B OUT3/4: IN3(TX2)='+j.i3+' IN4(D5)='+j.i4+' ENB(D19) PWM='+j.eb+'<br>Encoder L '+j.el+' R '+j.er;
+}).catch(()=>{if(++fails>2){$('lk').textContent='no link';$('lk').className='lk bad';}});},400);
 </script></body></html>
 )rawliteral";
 
